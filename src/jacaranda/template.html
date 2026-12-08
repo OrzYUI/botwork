@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#e9e1dd" />
+  <link rel="icon" href="data:," />
+  <title>花影车站 · 昆明蓝花楹的午后</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-mode="day">
+  <div class="atmosphere" aria-hidden="true">
+    <div class="sky sky-day"></div>
+    <div class="sky sky-dusk"></div>
+    <div class="sky sky-night"></div>
+    <div class="wash wash-a"></div>
+    <div class="wash wash-b"></div>
+    <div class="wash wash-c"></div>
+    <div class="left-veil"></div>
+  </div>
+
+  <canvas id="stage" aria-label="昆明蓝花楹花季的车站微缩景观，可拖动旋转与缩放"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="light-grade" aria-hidden="true"></div>
+  <div class="foreground-veil" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <main class="ui" aria-label="场景文字与交互">
+    <header class="masthead">
+      <div class="eyebrow"><span class="eyebrow-rule"></span>KUNMING · JACARANDA SEASON</div>
+      <h1><span class="title-line">花影</span><span class="title-line title-indent">车站</span></h1>
+      <div class="title-en">the jacaranda pause</div>
+      <div class="title-rule"></div>
+      <p class="poem">风从教场中路吹来，<br />把一整树紫色，<br />慢慢放进等车的时间里。</p>
+      <p class="date">04 / 2026 <span>·</span> 25°02′N 102°42′E <span>·</span> 15:24</p>
+    </header>
+
+    <div class="left-rail">
+      <nav class="actions" aria-label="场景互动">
+        <button class="action" type="button" data-action="petals">
+          <span class="action-index">01</span><span>摇落花瓣</span><i class="action-mark" aria-hidden="true">＋</i>
+        </button>
+        <button class="action" type="button" data-action="poster">
+          <span class="action-index">02</span><span>阅读花讯</span><i class="action-mark" aria-hidden="true">＋</i>
+        </button>
+        <button class="action" type="button" data-action="ticket">
+          <span class="action-index">03</span><span>领取花票</span><i class="action-mark" aria-hidden="true">＋</i>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <div class="mode-switch" role="group" aria-label="切换光线与时间">
+    <span class="mode-label">光 / LIGHT</span>
+    <div class="mode-buttons">
+      <button type="button" data-mode-choice="day" class="active" aria-pressed="true"><i class="mode-dot dot-day"></i>晴日</button>
+      <button type="button" data-mode-choice="dusk" aria-pressed="false"><i class="mode-dot dot-dusk"></i>晚霞</button>
+      <button type="button" data-mode-choice="night" aria-pressed="false"><i class="mode-dot dot-night"></i>花夜</button>
+    </div>
+  </div>
+
+  <div class="lower-right" aria-hidden="true">
+    <p>轻点花冠 <span>·</span> 落一场花瓣雨</p>
+    <p>轻点海报 <span>·</span> 读本期花讯</p>
+    <div class="lower-right-rule"></div>
+    <p class="gesture-copy">拖动旋转 <span>·</span> 滚轮缩放</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <aside id="reader-panel" class="reader-panel" aria-hidden="true">
+    <div class="reader-head">
+      <span>花讯 / JACARANDA NOTES</span>
+      <button type="button" id="reader-close" aria-label="返回街角">×</button>
+    </div>
+    <div class="reader-page-number"><span id="reader-number">01</span><span class="reader-total">/ 03</span></div>
+    <h2 id="reader-title">把四月留在站台</h2>
+    <p id="reader-en" class="reader-en">JACARANDA NOTES / 01</p>
+    <div class="reader-rule"></div>
+    <p id="reader-desc" class="reader-desc">四月的教场中路，蓝花楹把天空写成一场慢雨。风经过时，花落在长椅上，也落在没有寄出的信上。</p>
+    <div id="reader-dots" class="reader-dots" aria-hidden="true">
+      <i class="active"></i><i></i><i></i>
+    </div>
+    <div class="reader-controls">
+      <button type="button" id="reader-prev">← 上一页</button>
+      <span id="reader-counter">01 / 03</span>
+      <button type="button" id="reader-next">下一页 →</button>
+    </div>
+    <button type="button" id="reader-return" class="reader-return">回到街角 <span>↗</span></button>
+  </aside>
+
+  <div id="ticket-overlay" class="ticket-overlay" aria-hidden="true">
+    <canvas id="ticket-stage" aria-label="立体信封与蓝花楹花票"></canvas>
+    <div class="ticket-scrim" aria-hidden="true"></div>
+    <div class="ticket-grain" aria-hidden="true"></div>
+    <div class="ticket-ui">
+      <div class="ticket-copy">
+        <div class="ticket-eyebrow">JACARANDA POST OFFICE · 昆明</div>
+        <h2>一封写给<br />四月的花笺</h2>
+        <p class="ticket-intro">把车票夹进花里，<br />等你把春天带走。</p>
+        <div class="ticket-steps" aria-label="花票步骤">
+          <span data-ticket-step="0" class="active"><i>01</i>拆开花笺</span>
+          <span data-ticket-step="1"><i>02</i>抽出花票</span>
+          <span data-ticket-step="2"><i>03</i>撕下副券</span>
+        </div>
+        <div class="ticket-status">
+          <span id="ticket-stage-label">一封未拆的花笺</span>
+          <p id="ticket-hint">轻轻拆开花笺</p>
+          <p id="ticket-hint-detail">火漆里封着一小片昆明的四月。</p>
+        </div>
+        <div id="tear-meter" class="tear-meter">
+          <div class="tear-meter-head"><span>副券</span><span>轻轻向右拉</span></div>
+          <div class="tear-meter-track"><i class="tear-meter-fill"></i></div>
+        </div>
+        <span id="torn-tag" class="torn-tag">副券已撕下 · 花香留在另一半票面上</span>
+        <div class="ticket-actions">
+          <button type="button" id="ticket-reset" class="ticket-text-btn">再领一张</button>
+          <button type="button" class="ticket-text-btn" data-ticket-close>回到街角</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="ticket-close" data-ticket-close aria-label="关闭花票">×</button>
+  </div>
+
+  <div id="curtain" class="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <div class="curtain-kicker">KUNMING · APRIL</div>
+      <div class="curtain-title">花影车站</div>
+      <div class="curtain-line"><i></i></div>
+      <div class="curtain-note">正在把花影摆好</div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

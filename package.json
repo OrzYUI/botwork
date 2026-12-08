@@ -1,0 +1,14 @@
+{
+  "name": "botwork",
+  "private": true,
+  "version": "1.0.0",
+  "description": "花影车站 · 昆明蓝花楹的午后 —— 一个可交互的 3D 车站场景",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "three": "^0.160.0"
+  }
+}
