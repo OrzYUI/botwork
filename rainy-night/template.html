@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#070b16" />
+  <link rel="icon" href="data:," />
+  <title>雨夜便利店 · 试玩版</title>
+  <link rel="stylesheet" href="./src/game.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-label="雨夜便利店 3D 箱庭"></canvas>
+  <div class="grade"></div>
+  <div class="vignette"></div>
+  <div id="dawn-wash"></div>
+  <div id="scene-fade"></div>
+
+  <div id="game-ui">
+    <div id="title-screen" class="screen">
+      <div class="title-inner">
+        <div class="title-kicker">HOSHI MART · 23:47</div>
+        <h1>雨夜便利店</h1>
+        <p class="title-sub">全四幕 · 试玩版</p>
+        <div class="title-rule"></div>
+        <button id="start-btn" type="button">开始夜班</button>
+        <div class="title-foot">拖动旋转箱庭 · 滚轮或双指缩放 · 建议佩戴耳机</div>
+        <div class="title-credit">本作由 DSH（DeepSeek Harness）编写</div>
+      </div>
+    </div>
+
+    <div id="hover-label" class="hidden"></div>
+    <div id="hint-toast" aria-live="polite"></div>
+
+    <button id="sound-toggle" type="button" aria-label="打开声音" aria-pressed="false" title="声音（M）">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.2h3.8L13 5.3v13.4l-5.2-3.9H4z" />
+        <path class="sound-wave" d="M16 8.2c1.6 1.5 1.6 6.1 0 7.6" />
+        <path class="sound-wave" d="M18.6 5.8c3 2.8 3 9.6 0 12.4" />
+        <path class="sound-slash" d="M3.5 3.5l17 17" />
+      </svg>
+    </button>
+
+    <div id="dialogue-layer" class="hidden" role="dialog" aria-live="polite">
+      <div id="dialogue-panel">
+        <div class="portrait-wrap">
+          <img id="portrait" alt="美咲的立绘" />
+        </div>
+        <div class="dialogue-body">
+          <div class="speaker" id="speaker-name">美咲</div>
+          <div id="dialogue-text"></div>
+          <div id="choices" class="choices hidden"></div>
+          <div class="dialogue-footer" id="dialogue-footer">
+            <span id="continue-label">点击继续</span>
+            <span class="key-hint">Enter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="end-card" class="screen hidden">
+      <div class="end-inner">
+        <div class="end-kicker">00:12 — 05:10 / 四幕</div>
+        <h2>全四幕 · 完</h2>
+        <p>雨停了，店里的灯还亮着。<br />门口的小黑板上，留着一句话。</p>
+        <p class="end-traces" id="end-traces"></p>
+        <p class="end-quote" id="end-quote">「ありがとう。」</p>
+        <div class="end-actions">
+          <button id="restart-btn" type="button" class="primary">再试一次</button>
+          <button id="free-btn" type="button">继续看店</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

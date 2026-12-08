@@ -2,10 +2,10 @@
   "name": "botwork",
   "private": true,
   "version": "1.0.0",
-  "description": "花影车站 · 昆明蓝花楹的午后 —— 一个可交互的 3D 车站场景",
+  "description": "两个可交互的浏览器场景：花影车站与雨夜便利店",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs && node rainy-night/build.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.24.2",
