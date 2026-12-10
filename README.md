@@ -6,8 +6,8 @@
 
 | 作品 | 在线玩 | 是什么 |
 | --- | --- | --- |
-| **花影车站 · 昆明蓝花楹的午后** | <https://linjianning117.github.io/botwork/> | 可交互的 3D 街景，约 5 分钟 |
-| **雨夜便利店 · 全四幕** | <https://linjianning117.github.io/botwork/rainy-night/> | 分幕叙事小品，约 5 分钟 |
+| **花影车站 · 昆明蓝花楹的午后** | <https://orzyui.github.io/botwork/> | 可交互的 3D 街景，约 5 分钟 |
+| **雨夜便利店 · 全四幕** | <https://orzyui.github.io/botwork/rainy-night/> | 分幕叙事小品，约 5 分钟 |
 
 ---
 
@@ -15,7 +15,7 @@
 
 四月末的昆明教场中路，蓝花楹开成一整条紫色的街，双层巴士停在站台边。
 
-[![白天的车站](screenshots/day.jpg)](https://linjianning117.github.io/botwork/)
+[![白天的车站](screenshots/day.jpg)](https://orzyui.github.io/botwork/)
 
 | 花夜 | 花票 |
 | --- | --- |
@@ -35,7 +35,7 @@
 
 一个雨夜，四位客人先后来到 HOSHI MART。你替他们拿一罐热咖啡、点一根生日蜡烛、拨一通电话、修一把伞。天亮时，雨停了，店里留下了一些不属于商品的东西。
 
-[![标题画面](screenshots/rainy-title.jpg)](https://linjianning117.github.io/botwork/rainy-night/)
+[![标题画面](screenshots/rainy-title.jpg)](https://orzyui.github.io/botwork/rainy-night/)
 
 ![对白](screenshots/rainy-dialogue.jpg)
 
