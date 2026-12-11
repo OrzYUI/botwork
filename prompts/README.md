@@ -17,6 +17,8 @@
 
 ## 索引
 
+> 想按**适用模型**或**输出格式**筛选，看 [INDEX.md](https://github.com/OrzYUI/botwork/blob/main/prompts/INDEX.md)。
+
 ### 一、Three.js 交互场景（微缩景观）
 
 | 文档 | 主题 | 看点 |
